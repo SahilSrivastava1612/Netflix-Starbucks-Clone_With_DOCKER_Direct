@@ -1,0 +1,7 @@
+FROM nginx:stable-alpine
+
+RUN apk update && apk add git
+
+RUN git clone https://github.com/devopsinsiders/StreamFlix.git
+
+RUN cp -r StreamFlix/* /usr/share/nginx/html/

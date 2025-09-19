@@ -1,0 +1,8 @@
+FROM nginx:stable-alpine
+
+#using apk ( package manager ) for Alpine OS
+RUN apk update && apk add git
+
+RUN git clone https://github.com/devopsinsiders/starbucks-clone.git
+
+RUN cd starbucks-clone && cp -r * /usr/share/nginx/html/
